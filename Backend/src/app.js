@@ -7,6 +7,7 @@ const cookieParser=require("cookie-parser");
 
 const authRouter=require("./routes/auth");
 const profileRouter=require("./routes/profile");
+const videoRoutes = require("./routes/videos");
 
 app.use(
     cors({
@@ -16,7 +17,7 @@ app.use(
 );
 app.use(express.json());
 app.use(cookieParser());
-
+app.use("/api/videos", videoRoutes);
 app.use("/", authRouter);
 app.use("/", profileRouter);
 
@@ -30,4 +31,3 @@ connectDB()
     .catch((err)=>{
         console.log("Database is not connected");
     });
-
