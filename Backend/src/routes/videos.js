@@ -61,4 +61,17 @@ router.post("/", auth, async (req, res) => {
   }
 });
 
+// Route: Get all videos uploaded by the logged-in user
+router.get("/my-videos", auth, async (req, res) => {
+  try {
+    const videos = await Video.find({ uploadedBy: req.user._id }).sort({
+      createdAt: -1, // most recent first
+    });
+    res.status(200).json(videos);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Failed to fetch videos" });
+  }
+});
+
 module.exports = router;

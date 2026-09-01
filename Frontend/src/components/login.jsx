@@ -626,22 +626,6 @@ export default function Login() {
               "
             >
 
-              <span
-                className="
-                  bg-black/40
-                  backdrop-blur-md
-                  border
-                  border-white/10
-                  px-4
-                  py-2
-                  rounded-full
-                  text-xs
-                  text-white
-                "
-              >
-                Featured
-              </span>
-
             </div>
 
             {/* IMAGE CONTENT */}
@@ -654,19 +638,6 @@ export default function Login() {
                 right-8
               "
             >
-
-              <p
-                className="
-                  text-[#ff0033]
-                  uppercase
-                  text-xs
-                  font-bold
-                  tracking-widest
-                  mb-3
-                "
-              >
-                STREAM NOW
-              </p>
 
               <h2
                 className="

@@ -40,8 +40,10 @@ const UploadVideo = () => {
   const handleDrop = (e, type) => {
     e.preventDefault();
     setDragOver(null);
+
     const file = e.dataTransfer.files[0];
     if (!file) return;
+
     if (type === "video") setVideoFile(file);
     else handleThumbnailFile(file);
   };
@@ -56,6 +58,7 @@ const UploadVideo = () => {
       },
       { withCredentials: true }
     );
+
     return response.data;
   };
 
@@ -68,6 +71,7 @@ const UploadVideo = () => {
     }
 
     setIsUploading(true);
+
     try {
       const videoUpload = await getUploadUrl(videoFile, "videos");
 
@@ -76,11 +80,14 @@ const UploadVideo = () => {
       });
 
       let thumbnailFileUrl = "";
+
       if (thumbnailFile) {
         const thumbUpload = await getUploadUrl(thumbnailFile, "thumbnails");
+
         await axios.put(thumbUpload.uploadUrl, thumbnailFile, {
           headers: { "Content-Type": thumbnailFile.type },
         });
+
         thumbnailFileUrl = thumbUpload.fileUrl;
       }
 
@@ -100,7 +107,13 @@ const UploadVideo = () => {
       showToast("success", "Video uploaded successfully!");
 
       // Reset form
-      setFormData({ title: "", description: "", category: "", tags: "" });
+      setFormData({
+        title: "",
+        description: "",
+        category: "",
+        tags: "",
+      });
+
       setVideoFile(null);
       setThumbnailFile(null);
       setThumbnailPreview(null);
@@ -133,15 +146,38 @@ const UploadVideo = () => {
           }`}
         >
           {toast.type === "success" ? (
-            <svg className="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <svg
+              className="w-5 h-5 shrink-0"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
             </svg>
           ) : (
-            <svg className="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+            <svg
+              className="w-5 h-5 shrink-0"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"
+              />
             </svg>
           )}
-          <span className="text-sm font-medium text-white">{toast.message}</span>
+
+          <span className="text-sm font-medium text-white">
+            {toast.message}
+          </span>
         </div>
       )}
 
@@ -149,7 +185,11 @@ const UploadVideo = () => {
         <p className="text-xs font-bold tracking-wider text-[#FF1F3D] mb-2">
           SHARE YOUR STORY
         </p>
-        <h1 className="text-3xl font-bold text-white mb-2">Upload a video.</h1>
+
+        <h1 className="text-3xl font-bold text-white mb-2">
+          Upload a video.
+        </h1>
+
         <p className="text-[#8A8A96] mb-8">
           Add the details and files, and it's live for the world to watch.
         </p>
@@ -157,6 +197,7 @@ const UploadVideo = () => {
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
             <label className={labelClasses}>Title</label>
+
             <input
               type="text"
               name="title"
@@ -170,6 +211,7 @@ const UploadVideo = () => {
 
           <div>
             <label className={labelClasses}>Description</label>
+
             <textarea
               name="description"
               placeholder="What's this video about?"
@@ -184,6 +226,7 @@ const UploadVideo = () => {
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className={labelClasses}>Category</label>
+
               <select
                 name="category"
                 value={formData.category}
@@ -204,6 +247,7 @@ const UploadVideo = () => {
 
             <div>
               <label className={labelClasses}>Tags</label>
+
               <input
                 type="text"
                 name="tags"
@@ -217,6 +261,7 @@ const UploadVideo = () => {
 
           <div>
             <label className={labelClasses}>Video file</label>
+
             <div
               onDragOver={(e) => {
                 e.preventDefault();
@@ -235,6 +280,7 @@ const UploadVideo = () => {
                   <span className="text-sm text-white truncate">
                     {videoFile.name}
                   </span>
+
                   <button
                     type="button"
                     onClick={() => setVideoFile(null)}
@@ -247,8 +293,11 @@ const UploadVideo = () => {
                 <label className="cursor-pointer block">
                   <span className="text-sm text-[#8A8A96]">
                     Drag & drop, or{" "}
-                    <span className="text-[#FF1F3D] font-semibold">browse</span>
+                    <span className="text-[#FF1F3D] font-semibold">
+                      browse
+                    </span>
                   </span>
+
                   <input
                     type="file"
                     accept="video/*"
@@ -262,6 +311,7 @@ const UploadVideo = () => {
 
           <div>
             <label className={labelClasses}>Thumbnail</label>
+
             <div
               onDragOver={(e) => {
                 e.preventDefault();
@@ -282,9 +332,11 @@ const UploadVideo = () => {
                     alt="Thumbnail preview"
                     className="w-16 h-10 object-cover rounded-md border border-[#2A2A35]"
                   />
+
                   <span className="text-sm text-white truncate flex-1 text-left">
                     {thumbnailFile.name}
                   </span>
+
                   <button
                     type="button"
                     onClick={() => {
@@ -300,13 +352,18 @@ const UploadVideo = () => {
                 <label className="cursor-pointer block">
                   <span className="text-sm text-[#8A8A96]">
                     Drag & drop, or{" "}
-                    <span className="text-[#FF1F3D] font-semibold">browse</span>{" "}
+                    <span className="text-[#FF1F3D] font-semibold">
+                      browse
+                    </span>{" "}
                     (optional)
                   </span>
+
                   <input
                     type="file"
                     accept="image/*"
-                    onChange={(e) => handleThumbnailFile(e.target.files[0])}
+                    onChange={(e) =>
+                      handleThumbnailFile(e.target.files[0])
+                    }
                     className="hidden"
                   />
                 </label>
@@ -314,20 +371,30 @@ const UploadVideo = () => {
             </div>
           </div>
 
-          <button
-            type="submit"
-            disabled={isUploading}
-            className="w-full bg-[#FF1F3D] hover:bg-[#E0102C] disabled:bg-[#7A1420] disabled:cursor-not-allowed text-white font-bold rounded-xl py-3.5 mt-2 transition-colors flex items-center justify-center gap-2"
-          >
-            {isUploading ? (
-              <>
-                <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
-                Uploading...
-              </>
-            ) : (
-              "Upload Video"
-            )}
-          </button>
+          <div className="flex gap-4 mt-2">
+            <button
+              type="submit"
+              disabled={isUploading}
+              className="flex-1 bg-[#FF1F3D] hover:bg-[#E0102C] disabled:bg-[#7A1420] disabled:cursor-not-allowed text-white font-bold rounded-xl py-3.5 transition-colors flex items-center justify-center gap-2"
+            >
+              {isUploading ? (
+                <>
+                  <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+                  Uploading...
+                </>
+              ) : (
+                "Upload Video"
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigate("/profile")}
+              className="flex-1 bg-[#FF1F3D] hover:bg-[#E0102C] text-white font-bold rounded-xl py-3.5 transition-colors"
+            >
+              Go to Profile
+            </button>
+          </div>
         </form>
       </div>
     </div>
